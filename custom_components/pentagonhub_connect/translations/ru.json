@@ -1,0 +1,113 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Підключення до PentagonHub",
+        "description": "Вкажіть URL API PentagonHub Core, доступний із цієї інсталяції Home Assistant.",
+        "data": {
+          "api_base_url": "URL API PentagonHub Core",
+          "ha_base_url": "Публічний URL Home Assistant"
+        },
+        "data_description": {
+          "api_base_url": "Для локальної розробки можна використати URL у локальній мережі, наприклад http://192.168.1.20:3100/api.",
+          "ha_base_url": "Необов'язково. Цей URL відображається в PentagonHub Center як базовий URL Home Assistant."
+        }
+      },
+      "approve": {
+        "title": "Підтвердження в PentagonHub Center",
+        "description": "Відкрийте {verification_uri_complete} та підтвердьте цю інсталяцію Home Assistant. Код підключення: {user_code}. Код дійсний протягом {expires_in} секунд. Після підтвердження натисніть тут кнопку надсилання.",
+        "data": {}
+      },
+      "reauth_confirm": {
+        "title": "Повторне підключення PentagonHub Connect",
+        "description": "PentagonHub створить новий код підключення та замінить збережений токен інсталяції.",
+        "data": {}
+      },
+      "reconfigure": {
+        "title": "Переналаштування PentagonHub Connect",
+        "description": "Оновіть параметри підключення, які не містять секретів.",
+        "data": {
+          "api_base_url": "URL API PentagonHub Core",
+          "ha_base_url": "Публічний URL Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "authorization_pending": "Запит на підключення ще не підтверджено. Підтвердьте його в PentagonHub Center, а потім надішліть форму ще раз.",
+      "cannot_connect": "Не вдалося підключитися до PentagonHub Core.",
+      "invalid_response": "PentagonHub Core повернув неочікувану відповідь.",
+      "invalid_url": "Вкажіть абсолютний URL із протоколом http або https."
+    },
+    "abort": {
+      "already_configured": "PentagonHub Connect уже налаштовано.",
+      "pairing_expired": "Термін дії коду підключення минув. Розпочніть підключення ще раз.",
+      "pairing_rejected": "Запит на підключення відхилено в PentagonHub Center.",
+      "reauth_successful": "PentagonHub Connect повторно підключено.",
+      "reconfigure_successful": "PentagonHub Connect переналаштовано."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметри PentagonHub Connect",
+        "data": {
+          "heartbeat_interval": "Інтервал перевірки зв'язку"
+        },
+        "data_description": {
+          "heartbeat_interval": "Кількість секунд між перевірками зв'язку з PentagonHub Core."
+        }
+      }
+    }
+  },
+  "services": {
+    "set_sandbox_entity": {
+      "name": "Змінити сутність пісочниці",
+      "description": "Локально змінює змодельований стан або атрибути сутності пісочниці PentagonHub.",
+      "fields": {
+        "entity_id": {
+          "name": "Сутність",
+          "description": "Сутність пісочниці PentagonHub, яку потрібно змінити."
+        },
+        "state": {
+          "name": "Стан",
+          "description": "Локальний змодельований стан. Залиште порожнім, щоб змінити лише атрибути."
+        },
+        "attributes": {
+          "name": "Атрибути",
+          "description": "Об'єкт JSON, який буде об'єднано з локальними змодельованими атрибутами."
+        }
+      }
+    },
+    "reset_sandbox_entity": {
+      "name": "Скинути сутність пісочниці",
+      "description": "Відновлює одну сутність пісочниці до останнього синхронізованого базового стану.",
+      "fields": {
+        "entity_id": {
+          "name": "Сутність",
+          "description": "Сутність пісочниці PentagonHub, яку потрібно відновити."
+        }
+      }
+    },
+    "reset_sandbox": {
+      "name": "Скинути пісочницю",
+      "description": "Відновлює всі сутності пісочниці до останнього синхронізованого базового стану."
+    },
+    "advance_sandbox_time": {
+      "name": "Просунути час пісочниці",
+      "description": "Просуває детерміновану симуляцію клімату та медіапрогравачів на логічні кроки.",
+      "fields": {
+        "steps": {
+          "name": "Кроки",
+          "description": "Кількість логічних кроків симуляції."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "connection": {
+        "name": "Підключення"
+      }
+    }
+  }
+}

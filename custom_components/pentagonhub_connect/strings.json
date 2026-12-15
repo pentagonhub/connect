@@ -1,0 +1,114 @@
+{
+  "title": "PentagonHub Connect",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to PentagonHub",
+        "description": "Enter the PentagonHub Core API URL reachable from this Home Assistant instance.",
+        "data": {
+          "api_base_url": "PentagonHub Core API URL",
+          "ha_base_url": "Home Assistant public URL"
+        },
+        "data_description": {
+          "api_base_url": "For local development this may be a LAN URL such as http://192.168.1.20:3100/api.",
+          "ha_base_url": "Optional. This is shown in PentagonHub Center as the HA base URL."
+        }
+      },
+      "approve": {
+        "title": "Approve in PentagonHub Center",
+        "description": "Open {verification_uri_complete} and approve this Home Assistant instance. Pairing code: {user_code}. The code expires in {expires_in} seconds. After approving, select Submit here.",
+        "data": {}
+      },
+      "reauth_confirm": {
+        "title": "Reconnect PentagonHub Connect",
+        "description": "PentagonHub will create a new pairing code and replace the stored installation token.",
+        "data": {}
+      },
+      "reconfigure": {
+        "title": "Reconfigure PentagonHub Connect",
+        "description": "Update non-secret endpoint settings.",
+        "data": {
+          "api_base_url": "PentagonHub Core API URL",
+          "ha_base_url": "Home Assistant public URL"
+        }
+      }
+    },
+    "error": {
+      "authorization_pending": "The pairing request is not approved yet. Approve it in PentagonHub Center, then submit again.",
+      "cannot_connect": "Cannot connect to PentagonHub Core.",
+      "invalid_response": "PentagonHub Core returned an unexpected response.",
+      "invalid_url": "Enter an absolute http(s) URL."
+    },
+    "abort": {
+      "already_configured": "PentagonHub Connect is already configured.",
+      "pairing_expired": "The pairing code expired. Start pairing again.",
+      "pairing_rejected": "The pairing request was rejected in PentagonHub Center.",
+      "reauth_successful": "PentagonHub Connect was reconnected.",
+      "reconfigure_successful": "PentagonHub Connect was reconfigured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PentagonHub Connect options",
+        "data": {
+          "heartbeat_interval": "Heartbeat interval"
+        },
+        "data_description": {
+          "heartbeat_interval": "Seconds between heartbeat requests to PentagonHub Core."
+        }
+      }
+    }
+  },
+  "services": {
+    "set_sandbox_entity": {
+      "name": "Set sandbox entity",
+      "description": "Changes the local simulated state or attributes of a PentagonHub sandbox entity.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "PentagonHub sandbox entity to change."
+        },
+        "state": {
+          "name": "State",
+          "description": "Local simulated state. Leave empty to change attributes only."
+        },
+        "attributes": {
+          "name": "Attributes",
+          "description": "JSON object merged into the local simulated attributes."
+        }
+      }
+    },
+    "reset_sandbox_entity": {
+      "name": "Reset sandbox entity",
+      "description": "Restores one sandbox entity to the last synchronized baseline.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "PentagonHub sandbox entity to restore."
+        }
+      }
+    },
+    "reset_sandbox": {
+      "name": "Reset sandbox",
+      "description": "Restores every sandbox entity to the last synchronized baseline."
+    },
+    "advance_sandbox_time": {
+      "name": "Advance sandbox time",
+      "description": "Advances deterministic climate and media-player simulation by logical ticks.",
+      "fields": {
+        "steps": {
+          "name": "Steps",
+          "description": "Number of logical simulation ticks."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "connection": {
+        "name": "Connection"
+      }
+    }
+  }
+}

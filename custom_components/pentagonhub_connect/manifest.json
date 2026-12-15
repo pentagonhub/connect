@@ -1,0 +1,14 @@
+{
+  "domain": "pentagonhub_connect",
+  "name": "PentagonHub Connect",
+  "after_dependencies": ["http"],
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/pentagonhub/connect",
+  "issue_tracker": "https://github.com/pentagonhub/connect/issues",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.8.0"
+}
